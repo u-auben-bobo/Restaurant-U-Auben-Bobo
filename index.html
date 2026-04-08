@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Site Animé</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="#home" class="logo-container">
+        <img src="logo.jpeg" alt="Logo restaurantU-Auben-Bobo" class="logo-img">
+    </a>
+<a href="#home">Home</a> 
+<a href="#about">About</a>  
+<a href="#menu" class="active">Menu</a>
+<a href="#contact">Contact</a>
+
+ 
+</nav>
+
+  <section id="home" class="hero-section">
+    <div class="fries-container"> 
+        <div class="fry fry1"><img src="frite.png" alt="frite"></div>
+        <div class="fry fry2"><img src="frite.png" alt="frite"></div>
+        <div class="fry fry3"><img src="frite.png" alt="frite"></div>
+        <div class="fry fry4"><img src="frite.png" alt="frite"></div>
+        <div class="fry fry5"><img src="frite.png" alt="frite"></div>
+    </div>
+
+    <div class="hero-content">
+        <div class="hero-text">
+            <h2>Bienvenue 👋</h2>
+            <h1 class="brand-name">Au restaurant de L'Université U-Auben</h1>
+            <p>Savourez l'excellence à chaque bouchée</p>
+            <p>Découvrez une expérience gustative inoubliable avec nos services de livraison rapides et généreux à Bobo.</p>
+            <button class="btn" id="discover-btn">Découvrir <span>→</span></button>
+        </div>
+        
+        <div class="hero-image">
+            <video autoplay loop muted playsinline class="main-burger-video">
+                <source src="video.mp4" type="video/mp4">
+                
+            </video>
+        </div>
+    </div>
+</section>
+            
+<section id="about" class="section hidden">
+    <div class="about-content">
+        <div class="about-text">
+            <h1>L'histoire de restaurant de L'Université U-Auben👩🏾‍🍳</h1>
+            <p>
+                Bienvenue dans mon univers gourmand ! Passionnée par la cuisine depuis toujours, 
+                nous avous lancé <strong>Les Délices de chez Tanti</strong> pour partager avec vous 
+                des saveurs authentiques et généreuses. Et aussi permettre aux etudiants(es) de pouvoir découvrir d'écouvrir d'autres plats
+            </p>
+            <p>
+                Que ce soit pour nos plats locaux, nos célèbres pizzas, nos crêpes onctueuses ou nos plats braisés, 
+                chaque commande est préparée avec amour et des produits frais sélectionnés avec soin.
+            </p>
+            
+            <div class="about-features">
+                <div class="feature">
+                    <span>🔥</span>
+                    <p>Fait d'amourr</p>
+                </div>
+                <div class="feature">
+                    <span>🚀</span>
+                    <p>Service Rapide</p>
+                </div>
+                <div class="feature">
+                    <span>✨</span>
+                    <p>Qualité Premium</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+   <section id="menu" class="section">
+    <h2>👩🏾‍🍳🔥 Notre Menu</h2>
+
+    <h3 class="menu-category-title">🌍 Saveurs d'Afrique</h3>
+    <ul id="list-africain" class="menu-list"></ul>
+
+    <h3 class="menu-category-title">🍔 Fast-Food & Pizzas</h3>
+    <ul id="list-occidental" class="menu-list"></ul>
+
+    <h3 class="menu-category-title">🥞 Desserts Gourmands</h3>
+    <ul id="list-dessert" class="menu-list"></ul>
+
+    <h3 class="menu-category-title">🍿 Grignotages</h3>
+    <ul id="list-grignoter" class="menu-list"></ul>
+
+    <h3 class="menu-category-title">🥤 Boissons</h3>
+    <ul id="list-boisson" class="menu-list"></ul>
+</section>
+
+    
+</section>
+
+  <div class="delivery-banner">
+    <div class="delivery-icon">🛵</div>
+    <div class="delivery-text">
+        <h3>Vous pouvez vous faire livrer aussi</h3>
+        <h3>Service de Livraison Rapide</h3>
+        <p>Partout à Bobo-Dioulasso — <strong>500f à 1500f</strong> selon la zone.</p>
+    </div>
+</div>
+
+<section id="contact" class="section hidden">
+    <h1>Contact 🤝</h1>
+    <p>Une question ou une commande ? Nous sommes à votre écoute.</p>
+    <section id="order-form" class="section hidden">
+
+    <h1>Finaliser ma commande 🛍️</h1>
+    
+    <div class="form-container">
+        <div id="cart-display">
+            <h3>Articles sélectionnés :</h3>
+            <ul id="cart-items-list">
+                <li class="empty-cart">Votre panier est vide</li>
+            </ul>
+            
+            <div class="order-bill">
+                <div class="bill-line">
+                    <span>Nombre de plats :</span>
+                    <span id="final-count">0</span>
+                </div>
+                <div class="bill-line total">
+                    <span>SOMME TOTALE :</span>
+                    <strong><span id="final-total">0</span> FCFA</strong>
+                </div>
+            </div>
+        </div>
+
+        <form id="whatsapp-order-form">
+            <input type="text" id="cust-name" placeholder="Votre nom complet" required>
+            <input type="tel" id="cust-phone" placeholder="Votre numéro de téléphone" required>
+            
+            <select id="cust-district" required>
+                <option value="" disabled selected>Choisir votre quartier</option>
+                <option value="Je suis à l'Université U-Auben">Je suis à l'Université U-Auben</option>
+                <option value="Sarfalao">Sarfalao</option>
+                <option value="Bolomakoté">Bolomakoté</option>
+                <option value="Colma">Colma</option>
+                <option value="Sya">Sya</option>
+                <option value="Accart-ville">Accart-ville</option>
+                <option value="Autre">Autre quartier...</option>
+            </select>
+
+            <textarea id="cust-precision" placeholder="Précisions adresse (porte, repères...)"></textarea>
+            
+            <button type="submit" class="btn-confirm">
+                Confirmer et envoyer sur WhatsApp 💬
+            </button>
+        </form>
+    </div>
+   
+</section>
+
+    <div class="contact-container">
+        <div class="contact-info">
+            <div class="info-item">
+                <span class="icon">📍</span>
+                <p><strong>Adresse :</strong> Bobo-Dioulasso, Burkina Faso</p>
+            </div>
+            <div class="info-item">
+                <span class="icon">📞</span>
+                <p><strong>Téléphone :</strong> +226 55 72 68 38</p>
+            </div>
+            <div class="info-item">
+                <span class="icon">⏰</span>
+                <p><strong>Horaires :</strong> 7j/7 — 10h à 22h</p>
+            </div>
+        </div>
+
+        <div class="contact-actions">
+            <a href="https://wa.me/22655726838" class="btn-whatsapp">Commander sur notre WhatsApp</a>
+            <p class="social-text">Suivez-nous sur nos réseaux !</p>
+        </div>
+    </div>
+    <p>Suivez l'actualité du RestaurantU-Auben-Bobo sur nos réseaux !</p>
+
+    <div class="social-links">
+        <a href="https://www.tiktok.com/@restaurantU-Auben-Bobo" target="_blank" class="social-card tiktok">
+            <span class="icon">🎵</span>
+            <div class="info">
+                <strong>TikTok</strong>
+                <span>@restaurantU-Auben-Bobo</span>
+            </div>
+        </a>
+
+        <a href="https://www.instagram.com/restaurantU-Auben-Bobo" target="_blank" class="social-card instagram">
+            <span class="icon">📸</span>
+            <div class="info">
+                <strong>Instagram</strong>
+                <span>@restaurantU-Auben-Bobo</span>
+            </div>
+        </a>
+    </div>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>    

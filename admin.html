@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin U-Auben Bobo</title>
+    <style>
+        body { font-family: sans-serif; background: #37578b; margin: 0; padding: 10px; color: #333; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 15px; border-radius: 15px; }
+        h2 { text-align: center; color: #2d3d76; margin-top: 0; }
+        .add-box { background: #f4f4f4; padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid #ddd; }
+        input, select, button { width: 100%; padding: 12px; margin: 5px 0; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box; }
+        .btn-add { background: #27ae60; color: white; font-weight: bold; border: none; cursor: pointer; }
+        .table-res { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+        th { background: #2d3d76; color: white; padding: 10px; text-align: left; }
+        td { padding: 8px; border-bottom: 1px solid #eee; }
+        .img-prev { width: 45px; height: 45px; object-fit: cover; border-radius: 5px; background: #eee; cursor: pointer; }
+        .btn-status { border: none; padding: 6px; border-radius: 5px; color: white; cursor: pointer; width: 100%; font-size: 11px; font-weight: bold; }
+        .btn-del { color: #e74c3c; font-weight: bold; cursor: pointer; border: none; background: none; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Gestion U-Auben Bobo 👩🏾‍🍳</h2>
+<div style="text-align: center; margin-bottom: 20px;">
+    <button onclick="window.open('test.html', '_blank')" 
+            style="background: #f1c40f; color: #2d3d76; font-weight: bold; border: none; padding: 12px 20px; border-radius: 50px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); width: auto; display: inline-flex; align-items: center; gap: 10px;">
+         Voir le site animé (Aperçu Client)
+    </button>
+</div>
+    <div class="add-box">
+        <input type="text" id="p-nom" placeholder="Nom du plat">
+        <input type="number" id="p-prix" placeholder="Prix">
+        <select id="p-cat">
+            <option value="africain">🌍 Afrique</option>
+            <option value="occidental">🍔 Fast-Food</option>
+            <option value="dessert">🥞 Desserts</option>
+            <option value="boisson">🥤 Boissons</option>
+            <option value="grignoter">🍿 Grignotages</option>
+        </select>
+        <label style="font-size: 12px; font-weight: bold;">📷 Photo galerie :</label>
+        <input type="file" id="p-img" accept="image/*">
+        <button class="btn-add" onclick="ajouterPlat()">AJOUTER AU MENU 🚀</button>
+    </div>
+
+    <div class="table-res">
+        <table>
+            <thead>
+                <tr>
+                    <th>Photo</th>
+                    <th>Plat / Prix</th>
+                    <th>Cat.</th>
+                    <th>Stock</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody id="admin-table-body"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // LE CATALOGUE COMPLET (Déjà chargé)
+    const menuInitial = [
+        { id: 1, nom: "Babenda", prix: 500, categorie: "africain", image: "Babenda.jpg", disponible: true },
+        { id: 2, nom: "Riz gras", prix: 500, categorie: "africain", image: "Riz gras.jfif", disponible: true },
+        { id: 3, nom: "Poisson braisé", prix: 3000, categorie: "africain", image: "Poisson braisé.jpg", disponible: true },
+        { id: 4, nom: "Pizza 2 saisons", prix: 4000, categorie: "occidental", image: "Pizza 2 saisons.jpg", disponible: true },
+        { id: 5, nom: "Frites", prix: 1000, categorie: "occidental", image: "Frites.jpg", disponible: true },
+        { id: 6, nom: "Dèguè", prix: 350, categorie: "dessert", image: "Dèguè.jpg", disponible: true },
+        { id: 7, nom: "Yaourt", prix: 200, categorie: "dessert", image: "Yahourt.jpg", disponible: true },
+        { id: 8, nom: "Eau Fraîche", prix: 100, categorie: "boisson", image: "eau fraiche.jpeg", disponible: true },
+        { id: 9, nom: "Jus Naturel", prix: 500, categorie: "boisson", image: "Jus naturel.jpg", disponible: true },
+        { id: 10, nom: "Chips alloco", prix: 100, categorie: "grignoter", image: "chips alloco.jpg", disponible: true },
+        { id: 11, nom: "Croquettes", prix: 100, categorie: "grignoter", image: "croquettes.jpg", disponible: true }
+    ];
+
+    let menuData = menuInitial; // Force l'affichage du catalogue complet
+
+    function afficherTableau() {
+        const body = document.getElementById('admin-table-body');
+        body.innerHTML = "";
+        menuData.forEach((plat, index) => {
+            body.innerHTML += `
+                <tr>
+                    <td>
+                        <label for="change-img-${index}">
+                            <img src="${plat.image}" class="img-prev" onerror="this.src='https://via.placeholder.com/45'">
+                        </label>
+                        <input type="file" id="change-img-${index}" style="display:none" accept="image/*" onchange="changerPhotoDirect(${index}, this)">
+                    </td>
+                    <td><strong>${plat.nom}</strong><br>${plat.prix}f</td>
+                    <td><small>${plat.categorie}</small></td>
+                    <td>
+                        <button class="btn-status" style="background:${plat.disponible ? '#27ae60' : '#e67e22'}" onclick="toggleStatus(${index})">
+                            ${plat.disponible ? 'DISPO' : 'FINI'}
+                        </button>
+                    </td>
+                    <td><button class="btn-del" onclick="supprimer(${index})">&times;</button></td>
+                </tr>`;
+        });
+        localStorage.setItem('menuUAuben', JSON.stringify(menuData));
+    }
+
+    // Fonction pour transformer l'image en texte court (Base64)
+    function processImage(file, callback) {
+        const reader = new FileReader();
+        reader.onload = (e) => callback(e.target.result);
+        reader.readAsDataURL(file);
+    }
+
+    function ajouterPlat() {
+        const nom = document.getElementById('p-nom').value;
+        const prix = document.getElementById('p-prix').value;
+        const cat = document.getElementById('p-cat').value;
+        const file = document.getElementById('p-img').files[0];
+
+        if(!nom || !prix) return alert("Nom et prix requis !");
+
+        if(file) {
+            processImage(file, (imgData) => {
+                menuData.push({ id: Date.now(), nom, prix: parseInt(prix), categorie: cat, image: imgData, disponible: true });
+                finaliserAjout();
+            });
+        } else {
+            menuData.push({ id: Date.now(), nom, prix: parseInt(prix), categorie: cat, image: 'default.jpg', disponible: true });
+            finaliserAjout();
+        }
+    }
+
+    function finaliserAjout() {
+        afficherTableau();
+        document.getElementById('p-nom').value = "";
+        document.getElementById('p-prix').value = "";
+        document.getElementById('p-img').value = "";
+    }
+
+    function changerPhotoDirect(index, input) {
+        if (input.files && input.files[0]) {
+            processImage(input.files[0], (imgData) => {
+                menuData[index].image = imgData;
+                afficherTableau();
+            });
+        }
+    }
+
+    function toggleStatus(index) {
+        menuData[index].disponible = !menuData[index].disponible;
+        afficherTableau();
+    }
+
+    function supprimer(index) {
+        if(confirm("Supprimer ce plat ?")) {
+            menuData.splice(index, 1);
+            afficherTableau();
+        }
+    }
+
+    afficherTableau();
+</script>
+</body>
+</html>
